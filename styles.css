@@ -177,29 +177,64 @@ html:not(.has3d) .top { position: absolute; }
 .tech-head h2 { font-size: clamp(2.75rem, 6.4vw, 6rem); font-stretch: 112%; letter-spacing: -0.04em; max-width: 11em; }
 .tech-head p { margin-top: 1rem; font-size: 1.1875rem; }
 
-/* Projects */
-.proof { background: var(--white); padding: clamp(5rem, 10vw, 9rem) 0; }
-.proof h2 { font-size: clamp(2.5rem, 6vw, 5.6rem); font-stretch: 112%; letter-spacing: -0.04em; max-width: 12em; padding-inline: var(--gutter); }
-.proof figcaption { margin-top: 0.9rem; max-width: 34rem; }
-.proof figcaption strong { display: block; font-size: 1.3rem; font-weight: 600; letter-spacing: -0.015em; }
-.p-main { margin: clamp(2.5rem, 5vw, 4.5rem) 0 0 0; padding-right: var(--gutter); }
-.p-main img { width: 100%; height: min(80svh, 52vw); object-fit: cover; }
-.p-main figcaption { padding-left: var(--gutter); }
-.p-side { margin: clamp(3rem, 6vw, 6rem) 0 0 auto; width: 72%; }
-.p-side img { width: 100%; }
+/* Global leader: Palram India's own words and numbers */
+.leader { background: var(--white); padding: clamp(5rem, 10vw, 9rem) var(--gutter) clamp(4rem, 8vw, 7rem); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; }
+.leader h2 { font-size: clamp(2.5rem, 5.6vw, 5.4rem); font-stretch: 112%; letter-spacing: -0.04em; }
+.leader > p { font-size: 1.1875rem; max-width: 36rem; }
+.facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem clamp(1rem, 3vw, 3rem); margin-top: clamp(1rem, 3vw, 2.5rem); }
+.facts div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.35rem; padding-top: 1rem; border-top: 2px solid var(--blue); }
+.facts dd { margin: 0; font-size: clamp(2.2rem, 4vw, 3.6rem); font-weight: 600; font-stretch: 112%; letter-spacing: -0.03em; line-height: 1; color: var(--blue); font-variant-numeric: tabular-nums; }
+.facts dt { font-size: 1rem; }
 
-/* Contact */
-.contact { background: var(--sun); display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 7rem); padding: clamp(5rem, 9vw, 8rem) var(--gutter) 3.5rem; }
-.contact h2 { grid-column: 1 / -1; font-size: clamp(2.75rem, 7.3vw, 7rem); font-stretch: 112%; letter-spacing: -0.04em; max-width: 9em; }
+/* Projects */
+.proof { background: var(--white); padding: clamp(5rem, 10vw, 9rem) var(--gutter); border-top: 1px solid #dbe6ec; }
+.proof h2 { font-size: clamp(2.5rem, 6vw, 5.6rem); font-stretch: 112%; letter-spacing: -0.04em; max-width: 12em; }
+.proof h3 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); letter-spacing: -0.02em; margin: clamp(3rem, 6vw, 5rem) 0 1.5rem; }
+.p-india { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 2.5rem clamp(1.25rem, 2.5vw, 2.5rem); }
+.p-lead { grid-row: span 2; }
+.p-world { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3rem clamp(1.25rem, 2.5vw, 2.5rem); }
+.p-card a { display: block; text-decoration: none; }
+.p-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 0.8s var(--ease), filter 0.3s; }
+.p-lead img { aspect-ratio: auto; height: clamp(18rem, 41vw, 40rem); }
+.p-card a:hover img { filter: brightness(1.06); }
+.p-card h4 { margin-top: 1rem; font-size: clamp(1.2rem, 1.5vw, 1.4rem); font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; }
+.p-card a:hover h4 { text-decoration: underline; text-underline-offset: 0.2em; }
+.p-lead h4 { font-size: clamp(1.4rem, 2vw, 1.9rem); }
+.p-card .where { color: #3e5768; margin-top: 0.15rem; }
+.p-card p:not(.where) { margin-top: 0.6rem; max-width: 34rem; }
+.stats { display: flex; flex-wrap: wrap; margin-top: 0.7rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stats li + li::before { content: "·"; margin-inline: 0.5rem; color: var(--blue); }
+.p-all { margin-top: clamp(3rem, 5vw, 4.5rem); font-size: 1.1875rem; font-weight: 600; }
+
+/* Contact and dealer finder */
+.contact { background: var(--sun); display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 2.5rem clamp(2rem, 6vw, 7rem); padding: clamp(5rem, 9vw, 8rem) var(--gutter) 3.5rem; }
+.contact h2 { grid-column: 1 / -1; font-size: clamp(2.75rem, 6.6vw, 6.4rem); font-stretch: 112%; letter-spacing: -0.04em; max-width: 9em; }
 .contact p { font-size: 1.1875rem; max-width: 32rem; }
-.contact .button { background: var(--ink); color: var(--white); margin-top: 1.5rem; }
+.dealer { display: grid; gap: 1.1rem; align-content: start; }
+.dealer .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.dealer label { display: grid; gap: 0.4rem; font-weight: 600; font-size: 1rem; }
+.dealer .lab { font-weight: 600; }
+.dealer .lab span { font-weight: 400; }
+.dealer input, .dealer select, .dealer textarea { font: inherit; font-weight: 400; color: var(--ink); background: var(--white); border: 1.5px solid var(--ink); border-radius: 4px; padding: 0.7rem 0.8rem; min-height: 3rem; width: 100%; }
+.dealer textarea { resize: vertical; }
+.dealer ::placeholder { color: #5b6b75; }
+.dealer :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.dealer .button { justify-self: start; margin-top: 0.4rem; }
+.dealer .note { font-size: 1rem; }
+.contact .button { background: var(--ink); color: var(--white); border: 0; cursor: pointer; }
 .contact .button:hover { background: var(--blue-deep); }
-.contact address { font-style: normal; }
-.contact address a { display: inline-block; padding-block: 0.35rem; }
+.direct h3 { font-size: 1.5rem; letter-spacing: -0.015em; }
+.direct ul { margin-top: 1rem; border-top: 1px solid rgb(6 40 61 / 0.3); }
+.direct li { display: grid; grid-template-columns: 5rem 1fr; align-items: baseline; padding-block: 0.75rem; border-bottom: 1px solid rgb(6 40 61 / 0.3); }
+.direct li a { font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.contact address { font-style: normal; margin-top: 1.5rem; }
+.contact address a { display: inline-block; padding-block: 0.5rem; font-weight: 600; }
 .contact .tuflite { grid-column: 1 / -1; max-width: none; padding-top: 1.5rem; border-top: 1px solid rgb(6 40 61 / 0.3); font-size: 1.0625rem; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; padding: 1.5rem var(--gutter); background: var(--ink); color: #d5e4ec; font-size: 1rem; }
 
 /* Small screens: text on top, sheets fill the lower half */
+@media (min-width: 801px) and (max-width: 1100px) { .p-world { grid-template-columns: 1fr 1fr; } }
+
 @media (max-width: 800px) {
   .top { padding-block: 1rem; }
   .top nav a:nth-child(n + 2):nth-child(-n + 3) { display: none; }
@@ -226,9 +261,13 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.
   .shelf[data-mat="pvc"] .sample img { aspect-ratio: 1; }
   .detail { grid-template-columns: 1fr; margin-inline: calc(var(--gutter) * -1); border-radius: 0; padding: 1.5rem var(--gutter); }
   .detail .big img { aspect-ratio: 4 / 3; object-fit: cover; object-position: bottom; }
-  .p-main img { height: 62vw; }
-  .p-side { width: calc(100% - var(--gutter)); }
+  .leader { grid-template-columns: 1fr; }
+  .facts { grid-template-columns: 1fr 1fr; }
+  .p-india, .p-world { grid-template-columns: 1fr; }
+  .p-lead { grid-row: auto; }
+  .p-lead img { aspect-ratio: 16 / 10; height: auto; }
   .contact { grid-template-columns: 1fr; }
+  .dealer .row { grid-template-columns: 1fr; }
 }
 
 /* Short laptop screens: keep the material names, drop their captions */

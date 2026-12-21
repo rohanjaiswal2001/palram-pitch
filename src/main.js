@@ -182,7 +182,7 @@ function header() {
   const y = scrollY, mid = 40;
   const under = [...$$('main > section')].find((s) => { const r = s.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
   let c = '#fff';
-  if (under?.matches('.proof, .contact')) c = '#06283d';
+  if (under?.matches('.leader, .proof, .contact')) c = '#06283d';
   else if (under?.matches('.film')) c = getComputedStyle($('.stage', under)).getPropertyValue('--fg');
   head.style.setProperty('--head', c);
   const inFilm = under?.matches('.film');
@@ -193,3 +193,16 @@ header();
 
 let rt;
 addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(placePanel, 120); });
+
+/* ---------- dealer finder: opens a ready-written email; nothing is sent by the page ---------- */
+const dealer = $('#dealer');
+dealer?.addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!dealer.reportValidity()) return;
+  const f = new FormData(dealer);
+  const where = `${f.get('city').trim()}, ${f.get('state')}`;
+  const details = f.get('message').trim();
+  const body = [`Location: ${where}`, `Need: ${f.get('need')}`, ...(details ? [`Details: ${details}`] : []), '', 'Please put me in touch with my nearest Palram dealer.'].join('\n');
+  location.href = `mailto:palram.india@palram.com?subject=${encodeURIComponent(`Dealer enquiry: ${where}`)}&body=${encodeURIComponent(body)}`;
+  $('#dealer-note').textContent = 'Your email app should open with the details filled in. If it does not, email palram.india@palram.com.';
+});
